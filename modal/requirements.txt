@@ -1,0 +1,11 @@
+torch==2.12.0
+transformers>=4.50,<5
+accelerate>=0.26.0
+pillow==11.0.0
+pillow-avif-plugin>=1.4.0
+pillow-heif>=0.18.0
+einops==0.8.0
+huggingface_hub==0.26.2
+hf_transfer==0.1.8
+pycocotools==2.0.8
+numpy<2

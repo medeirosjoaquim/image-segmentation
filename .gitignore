@@ -1,0 +1,153 @@
+# ===== Secrets and local config =====
+# never commit anything that resembles real credentials
+.env
+.env.local
+.env.*.local
+.env.production
+.env.staging
+.env.development
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+secrets.*
+credentials.json
+service-account*.json
+*.token
+*.tokens
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# venvs
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# packaging / build
+build/
+dist/
+*.egg-info/
+*.egg
+pip-log.txt
+pip-delete-this-directory.txt
+.eggs/
+wheels/
+share/python-wheels/
+MANIFEST
+*.manifest
+*.spec
+
+# testing / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+coverage.xml
+*.cover
+.cache
+nosetests.xml
+
+# type checkers / linters
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.ruff_cache/
+.pyre/
+.pytype/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ===== Model artifacts & local caches =====
+# never commit downloaded model weights or HF cache
+*.pt
+*.bin
+*.safetensors
+*.onnx
+*.gguf
+*.ckpt
+.cache/
+**/.cache/
+huggingface/
+**/huggingface_hub/
+
+# ===== Local outputs / scratch =====
+*.tmp
+*.log
+logs/
+out/
+output/
+outputs/
+result.json
+mask_*.png
+mask_*.jpg
+segmented_*.png
+segmented_*.jpg
+/tmp/
+
+# example/test image dumps the prototype scripts produce
+localtest/*.png
+localtest/*.jpg
+localtest/*.jpeg
+localtest/*.json
+!localtest/test_*.py
+
+# ===== Modal =====
+.modal/
+modal.log
+
+# ===== Node / frontend tooling (in case you add a build step later) =====
+node_modules/
+.next/
+.nuxt/
+.svelte-kit/
+.vite/
+.parcel-cache/
+.turbo/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnp/
+.pnp.js
+
+# ===== IDE / editor =====
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.iml
+*.sublime-project
+*.sublime-workspace
+.cursor/
+.claude/
+.zed/
+.history/
+
+# ===== OS =====
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ===== Handoff / scratch docs we generate locally =====
+.handoffs/
+TODO.md
+TODO.local.md
+NOTES.md
+SCRATCH.md

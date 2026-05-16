@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grounded SAM — Segment by Text</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Grounded SAM</h1>
+            <p class="subtitle">Type what to segment. Grounding DINO finds it, SAM 2.1 cuts the masks.</p>
+        </header>
+
+        <div class="upload-area" id="drop-zone">
+            <input type="file" id="file-input" accept="image/*" hidden />
+            <div class="upload-prompt" id="upload-prompt">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <p>Drop an image here or click to browse</p>
+                <span class="hint">PNG, JPG, WEBP, AVIF, HEIC — max 12 MB</span>
+            </div>
+            <div class="upload-preview" id="upload-preview" hidden>
+                <canvas id="canvas"></canvas>
+                <button type="button" class="remove-btn" id="remove-btn" aria-label="Remove image">&times;</button>
+            </div>
+        </div>
+
+        <div class="controls">
+            <input
+                type="text"
+                id="query-input"
+                value="person, chair"
+                placeholder="Comma-separated objects (e.g. chair, person, lamp)"
+                autocomplete="off"
+            />
+            <button type="button" class="btn btn-primary" id="run-btn">Segment</button>
+        </div>
+
+        <div class="controls click-controls">
+            <label class="toggle">
+                <input type="checkbox" id="click-mode" />
+                <span>Click image to add mask</span>
+            </label>
+            <input
+                type="text"
+                id="click-label"
+                placeholder="Label (optional)"
+                autocomplete="off"
+            />
+            <button type="button" class="btn btn-secondary" id="clear-masks-btn">Clear masks</button>
+        </div>
+
+        <div class="controls click-controls">
+            <label class="toggle">
+                <input type="checkbox" id="cutout-mode" />
+                <span>Cutout view (mask only)</span>
+            </label>
+            <button type="button" class="btn btn-secondary" id="export-btn" disabled>Export PNG</button>
+        </div>
+
+        <details class="advanced">
+            <summary>Advanced</summary>
+            <label class="slider-label">
+                Box threshold
+                <input type="range" id="box-th" min="0.05" max="0.95" step="0.05" value="0.30" />
+                <span id="box-th-val">0.30</span>
+            </label>
+            <label class="slider-label">
+                Text threshold
+                <input type="range" id="text-th" min="0.05" max="0.95" step="0.05" value="0.25" />
+                <span id="text-th-val">0.25</span>
+            </label>
+        </details>
+
+        <div id="status" class="status" hidden></div>
+        <div id="mask-list" class="mask-list" hidden></div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+fastapi[standard]>=0.115
+uvicorn[standard]
+httpx
+python-multipart
+Pillow
+pillow-avif-plugin
+pillow-heif
+pycocotools
+numpy
+python-dotenv
